@@ -1,0 +1,565 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fredoka";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Fredoka Variable", "Inter Variable", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+    /* Marca Chipichipi Dev: azul llovizna, verde helecho y niebla */
+    --color-night: #082f49;
+    --color-deep: #0c4a6e;
+    --color-brand: #0369a1;
+    --color-brand-bright: #0284c7;
+    --color-rain-1: #38bdf8;
+    --color-rain-2: #7dd3fc;
+    --color-rain-3: #bae6fd;
+    --color-leaf: #15803d;
+    --color-canvas: #f1f5f9;
+    --color-ink: #0f172a;
+    --color-muted: #475569;
+    --color-hairline: #e2e8f0;
+
+    /* Productos */
+    --color-menu: #f97316;
+    --color-menu-deep: #c2410c;
+    --color-sellito: #6d28d9;
+    --color-sellito-amber: #f59e0b;
+
+    /* Curvas fuertes: ease-out para entrar y responder, ease-in-out para moverse en pantalla */
+    --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+        -webkit-tap-highlight-color: transparent;
+        text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-canvas font-sans text-ink antialiased;
+        font-optical-sizing: auto;
+    }
+
+    :focus-visible {
+        @apply rounded-md outline-2 outline-offset-4 outline-rain-1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+}
+
+@layer components {
+    /* Botones: responden al presionar, no al soltar */
+    .btn {
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold tracking-[-0.01em] select-none;
+        transition: transform 160ms var(--ease-out-soft), background-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+    }
+
+    .btn:active {
+        transform: scale(0.97);
+        transition-duration: 120ms;
+    }
+
+    .btn-light {
+        @apply bg-white text-brand shadow-[0_8px_30px_-8px_rgb(0_0_0/0.45)];
+    }
+
+    .btn-glass {
+        @apply text-white ring-1 ring-white/25 ring-inset;
+    }
+
+    .btn-brand {
+        @apply bg-brand text-white shadow-[0_8px_24px_-8px_rgb(3_105_161/0.6)];
+    }
+
+    /* Hover solo con mouse: en el celular el toque no deja el botón "pegado" */
+    @media (hover: hover) and (pointer: fine) {
+        .btn-light:hover { background-color: var(--color-rain-3); }
+        .btn-glass:hover { background-color: rgb(255 255 255 / 0.08); }
+        .btn-brand:hover { background-color: var(--color-brand-bright); }
+        .lift { transition: transform 240ms var(--ease-out-soft), box-shadow 240ms ease; }
+        .lift:hover { transform: translateY(-3px); box-shadow: 0 24px 48px -24px rgb(15 23 42 / 0.25); }
+    }
+
+    .eyebrow {
+        @apply text-[13px] font-semibold tracking-[0.02em];
+    }
+
+    /* Tracking según el tamaño: los títulos grandes se cierran, el texto chico no */
+    .display {
+        @apply font-display font-semibold text-balance;
+        letter-spacing: -0.02em;
+        line-height: 1;
+    }
+
+    .headline {
+        @apply font-display text-[2rem] leading-[1.08] font-semibold text-balance sm:text-5xl;
+        letter-spacing: -0.015em;
+    }
+
+    .lede {
+        @apply text-lg leading-relaxed text-pretty sm:text-xl;
+        letter-spacing: -0.01em;
+    }
+
+    /* Marco de celular para las capturas reales */
+    .phone {
+        @apply relative rounded-[2.75rem] bg-[#0b1726] p-[9px];
+        box-shadow:
+            0 0 0 1px rgb(255 255 255 / 0.08) inset,
+            0 40px 80px -24px rgb(2 20 38 / 0.55),
+            0 18px 36px -18px rgb(2 20 38 / 0.45);
+    }
+
+    .phone > img {
+        @apply block w-full rounded-[2.2rem];
+        aspect-ratio: 390 / 844;
+        object-fit: cover;
+        object-position: top;
+    }
+
+    .phone::before {
+        content: "";
+        @apply absolute left-1/2 top-[18px] z-10 h-[22px] w-[30%] -translate-x-1/2 rounded-full bg-[#0b1726];
+    }
+
+    .tick-list li {
+        @apply flex items-start gap-3;
+    }
+
+    .tick-list svg {
+        @apply mt-0.5 size-5 shrink-0;
+    }
+
+    /* Preguntas frecuentes */
+    .faq summary {
+        @apply flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold tracking-[-0.015em] text-ink;
+    }
+
+    .faq summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .faq summary::after {
+        content: "+";
+        @apply grid size-8 shrink-0 place-items-center rounded-full bg-canvas text-xl font-normal text-brand;
+        transition: transform 200ms var(--ease-out-soft);
+    }
+
+    .faq details[open] summary::after {
+        transform: rotate(45deg);
+    }
+
+    .faq details p {
+        @apply -mt-2 pb-6 pr-14 text-[15px] leading-relaxed text-muted;
+    }
+
+    /* Menú superior translúcido: el contenido pasa por debajo */
+    .site-nav {
+        transition: background-color 240ms ease, box-shadow 240ms ease, color 240ms ease;
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        background-color: rgb(8 47 73 / 0.55);
+    }
+
+    .site-nav[data-light] {
+        background-color: rgb(255 255 255 / 0.72);
+        box-shadow: 0 1px 0 rgb(15 23 42 / 0.06);
+    }
+
+    /* Portada: entra escalonada una sola vez al cargar (70 ms entre elementos) */
+    [data-enter] {
+        animation: enter 800ms var(--ease-out-soft) both;
+        animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+    }
+
+    [data-enter="phone"] {
+        animation-name: enter-phone;
+        animation-duration: 1100ms;
+    }
+
+    /* Aparición al bajar: sube poco y se asienta, sin rebote */
+    [data-reveal] {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 800ms var(--ease-out-soft), transform 800ms var(--ease-out-soft);
+        transition-delay: calc(var(--i, 0) * 70ms);
+    }
+
+    [data-reveal][data-shown] {
+        opacity: 1;
+        transform: none;
+    }
+
+    @keyframes enter {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: none; }
+    }
+
+    @keyframes enter-phone {
+        from { opacity: 0; transform: translateY(48px) scale(0.96); }
+        to { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-enter],
+        [data-enter="phone"] {
+            animation: fade 300ms ease both;
+        }
+
+        [data-reveal] {
+            transform: none;
+            transition: opacity 300ms ease;
+        }
+
+        .btn:active {
+            transform: none;
+        }
+    }
+
+    @keyframes fade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* ---------- Logo: la gota con llaves de código, "chipichipi" y la pastilla "dev" ---------- */
+    .logo {
+        @apply inline-flex items-center gap-2 leading-none;
+    }
+
+    .logo-drop {
+        @apply h-8 w-auto shrink-0;
+    }
+
+    .logo-braces {
+        font-family: var(--font-mono);
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .logo-word {
+        @apply font-display text-[1.6rem] font-semibold;
+        letter-spacing: -0.02em;
+    }
+
+    .logo-dev {
+        @apply rounded-md bg-leaf px-1.5 py-1 font-mono text-[13px] font-bold text-white;
+    }
+
+    /* ---------- Llovizna: gotas finas que caen despacio detrás del contenido ---------- */
+    .drizzle {
+        @apply pointer-events-none overflow-hidden;
+        mask-image: linear-gradient(to bottom, transparent, black 15%, black 70%, transparent);
+    }
+
+    .drizzle i {
+        position: absolute;
+        top: -12%;
+        width: 1.5px;
+        height: var(--h, 64px);
+        border-radius: 999px;
+        background: linear-gradient(to bottom, transparent, rgb(125 211 252 / var(--a, 0.35)));
+        animation: drizzle var(--t, 2.6s) linear var(--d, 0s) infinite;
+    }
+
+    @keyframes drizzle {
+        to { transform: translate3d(-24px, 125vh, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .drizzle i {
+            animation: none;
+            display: none;
+        }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+        .site-nav {
+            background-color: var(--color-deep);
+        }
+
+        .site-nav[data-light] {
+            background-color: white;
+        }
+    }
+}
+
+/* ==========================================================================
+   Celulares de la portada: pantallas a tamaño fijo (270 × 590) que main.js
+   escala al ancho del celular. Así se ven igual que en la página de cada
+   producto, en cualquier pantalla.
+   ========================================================================== */
+.phone-screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2.2rem;
+    aspect-ratio: 270 / 590;
+}
+
+.phone-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 270px;
+    height: 590px;
+    transform-origin: 0 0;
+    transform: scale(var(--phone-scale, 0.86));
+}
+
+/* ---------- Tarjeta de El Sellito (la misma de su landing) ---------- */
+.lp {
+    --brand: #6d28d9;
+    --reward: #f59e0b;
+    --reward-ink: #1d1d1f;
+    --surface: #f7f5ff;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --demo: #5b21b6;
+    --demo-ink: #ffffff;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    color: var(--ink);
+}
+
+@keyframes lp-stamp-in {
+    0% { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.2) rotate(-35deg); }
+    60% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.2) rotate(6deg); }
+    80% { transform: scale(0.94) rotate(-2deg); }
+}
+
+.lp-card {
+    background: linear-gradient(150deg, var(--card-color, var(--demo)), color-mix(in srgb, var(--card-color, var(--demo)) 68%, black));
+    color: var(--demo-ink);
+}
+
+.lp-slot {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+}
+
+.lp-slot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px dashed currentColor;
+    opacity: 0.45;
+}
+
+.lp-slot-stamp {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+    background: #fff;
+    color: var(--card-color, var(--demo));
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+    opacity: 0;
+    transform: scale(0.4);
+}
+
+.lp-slot.is-filled .lp-slot-stamp {
+    opacity: 1;
+    transform: none;
+    animation: lp-stamp-in 0.6s var(--ease-out) both;
+}
+
+.lp-slot-stamp svg {
+    width: 52%;
+    height: 52%;
+}
+
+/* ---------- Portada: los dos celulares (main.js los anima) ---------- */
+.hero-tab {
+    background: #fff;
+    color: #6e6e73;
+    transition: background-color 220ms ease, color 220ms ease;
+}
+
+.hero-tab[data-active] {
+    background: #1d1d1f;
+    color: #fff;
+}
+
+/* Platillos y aviso: esperan ocultos (data-wait) y entran con un pequeño rebote */
+.hero-dish {
+    transition: opacity 600ms cubic-bezier(0.34, 1.56, 0.64, 1), transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(var(--i, 0) * var(--stagger, 180ms));
+}
+
+.hero-dish[data-wait] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: none;
+}
+
+.hero-toast {
+    transition: opacity 600ms cubic-bezier(0.34, 1.56, 0.64, 1), transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hero-toast[data-wait] {
+    opacity: 0;
+    transform: translateY(-60%) scale(0.96);
+    transition: none;
+}
+
+/* Etiquetas de la portada: aparecen una vez cuando arrancan los celulares y se quedan quietas */
+.hero-chip {
+    border-radius: 1rem;
+    background: white;
+    color: var(--color-ink);
+    box-shadow: 0 18px 40px -18px rgb(2 20 38 / 0.55);
+}
+
+[data-hero-phones][data-armed] .hero-chip {
+    opacity: 0;
+}
+
+[data-hero-phones][data-live] .hero-chip {
+    animation: hero-chip-in 400ms var(--ease-out-soft) var(--d, 0ms) both;
+}
+
+@keyframes hero-chip-in {
+    from { opacity: 0; translate: 0 8px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+/* ---------- Productos: el precio y el sello que viajan (main.js) ---------- */
+.scene-flyer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.scene-flyer > span {
+    display: grid;
+}
+
+.scene-toast {
+    opacity: 0;
+    transform: translateY(-60%) scale(0.96);
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.scene-toast[data-on] {
+    opacity: 1;
+    transform: none;
+    transition: opacity 500ms cubic-bezier(0.34, 1.56, 0.64, 1), transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.scene-flash {
+    animation: scene-flash 1.2s ease-out;
+}
+
+@keyframes scene-flash {
+    from { background-color: rgb(249 115 22 / 0.28); }
+    to { background-color: #fff; }
+}
+
+.scene-caret {
+    display: inline-block;
+    width: 1.5px;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: var(--color-menu);
+    animation: scene-blink 1s steps(1) infinite;
+}
+
+@keyframes scene-blink {
+    50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lp-slot.is-filled .lp-slot-stamp,
+    .scene-caret,
+    .scene-flash {
+        animation: none;
+    }
+
+    .hero-dish,
+    .hero-toast,
+    .scene-toast {
+        transform: none;
+        transition: opacity 200ms ease;
+    }
+
+    [data-hero-phones][data-live] .hero-chip {
+        animation: fade 300ms ease both;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Botones flotantes: volver arriba y WhatsApp                          */
+/* ------------------------------------------------------------------ */
+.fab {
+    position: fixed;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.fab[data-hidden] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+}
+
+.fab:focus-visible {
+    outline: 3px solid var(--color-rain-1);
+    outline-offset: 3px;
+}
+
+.fab-top {
+    right: 5rem;
+    bottom: 1.125rem;
+    width: 3rem;
+    height: 3rem;
+    background: #fff;
+    color: var(--color-brand-bright);
+    box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.05);
+}
+
+.fab-whatsapp {
+    right: 1rem;
+    bottom: 1rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.25));
+}
+
+.fab-whatsapp img {
+    width: 3.25rem;
+    height: 3.25rem;
+}
+
+@media (hover: hover) {
+    .fab-top:hover { transform: translateY(-2px); }
+}
+
+.fab:active { transform: scale(0.96); }
+
+@media (min-width: 640px) {
+    .fab-top { right: 5.5rem; bottom: 1.625rem; }
+    .fab-whatsapp { right: 1.5rem; bottom: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fab { transition: opacity 200ms ease; }
+    .fab[data-hidden] { transform: none; }
+}
