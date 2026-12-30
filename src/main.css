@@ -9,8 +9,8 @@
     --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
     /* Marca Chipichipi Dev: azul llovizna, verde helecho y niebla */
-    --color-night: #082f49;
-    --color-deep: #0c4a6e;
+    --color-night: #18181b;
+    --color-deep: #27272a;
     --color-brand: #0369a1;
     --color-brand-bright: #0284c7;
     --color-rain-1: #38bdf8;
@@ -113,11 +113,11 @@
 
     /* Marco de celular para las capturas reales */
     .phone {
-        @apply relative rounded-[2.75rem] bg-[#0b1726] p-[9px];
+        @apply relative rounded-[2.75rem] bg-[#0a0a0b] p-[9px];
         box-shadow:
             0 0 0 1px rgb(255 255 255 / 0.08) inset,
-            0 40px 80px -24px rgb(2 20 38 / 0.55),
-            0 18px 36px -18px rgb(2 20 38 / 0.45);
+            0 40px 80px -24px rgb(0 0 0 / 0.55),
+            0 18px 36px -18px rgb(0 0 0 / 0.45);
     }
 
     .phone > img {
@@ -129,7 +129,7 @@
 
     .phone::before {
         content: "";
-        @apply absolute left-1/2 top-[18px] z-10 h-[22px] w-[30%] -translate-x-1/2 rounded-full bg-[#0b1726];
+        @apply absolute left-1/2 top-[18px] z-10 h-[22px] w-[30%] -translate-x-1/2 rounded-full bg-[#0a0a0b];
     }
 
     .tick-list li {
@@ -168,7 +168,7 @@
         transition: background-color 240ms ease, box-shadow 240ms ease, color 240ms ease;
         backdrop-filter: blur(20px) saturate(180%);
         -webkit-backdrop-filter: blur(20px) saturate(180%);
-        background-color: rgb(8 47 73 / 0.55);
+        background-color: rgb(24 24 27 / 0.6);
     }
 
     .site-nav[data-light] {
@@ -418,7 +418,7 @@
     border-radius: 1rem;
     background: white;
     color: var(--color-ink);
-    box-shadow: 0 18px 40px -18px rgb(2 20 38 / 0.55);
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.55);
 }
 
 [data-hero-phones][data-armed] .hero-chip {
