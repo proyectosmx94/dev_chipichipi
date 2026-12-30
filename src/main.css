@@ -11,11 +11,11 @@
     /* Marca Chipichipi Dev: azul llovizna, verde helecho y niebla */
     --color-night: #303338;
     --color-deep: #42464e;
-    --color-brand: #0369a1;
-    --color-brand-bright: #0284c7;
-    --color-rain-1: #38bdf8;
-    --color-rain-2: #7dd3fc;
-    --color-rain-3: #bae6fd;
+    --color-brand: #15803d;
+    --color-brand-bright: #16a34a;
+    --color-rain-1: #4ade80;
+    --color-rain-2: #86efac;
+    --color-rain-3: #bbf7d0;
     --color-leaf: #15803d;
     --color-canvas: #f1f5f9;
     --color-ink: #0f172a;
@@ -78,7 +78,7 @@
     }
 
     .btn-brand {
-        @apply bg-brand text-white shadow-[0_8px_24px_-8px_rgb(3_105_161/0.6)];
+        @apply bg-brand text-white shadow-[0_8px_24px_-8px_rgb(21_128_61/0.6)];
     }
 
     /* Hover solo con mouse: en el celular el toque no deja el botón "pegado" */
@@ -267,7 +267,7 @@
         width: 1.5px;
         height: var(--h, 64px);
         border-radius: 999px;
-        background: linear-gradient(to bottom, transparent, rgb(125 211 252 / var(--a, 0.35)));
+        background: linear-gradient(to bottom, transparent, rgb(226 232 240 / var(--a, 0.35)));
         animation: drizzle var(--t, 2.6s) linear var(--d, 0s) infinite;
     }
 
