@@ -9,8 +9,8 @@
     --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
     /* Marca Chipichipi Dev: azul llovizna, verde helecho y niebla */
-    --color-night: #18181b;
-    --color-deep: #27272a;
+    --color-night: #303338;
+    --color-deep: #42464e;
     --color-brand: #0369a1;
     --color-brand-bright: #0284c7;
     --color-rain-1: #38bdf8;
@@ -168,7 +168,7 @@
         transition: background-color 240ms ease, box-shadow 240ms ease, color 240ms ease;
         backdrop-filter: blur(20px) saturate(180%);
         -webkit-backdrop-filter: blur(20px) saturate(180%);
-        background-color: rgb(24 24 27 / 0.6);
+        background-color: rgb(48 51 56 / 0.65);
     }
 
     .site-nav[data-light] {
